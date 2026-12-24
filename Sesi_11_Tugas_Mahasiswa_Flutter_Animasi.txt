@@ -1,0 +1,51 @@
+Instruksi
+
+1. Buat project Flutter baru dengan nama `nusa_kuis`.
+2. Buat aplikasi NusaKuis sederhana berisi kuis pengetahuan kampus Universitas Nusa Putra dengan umpan balik jawaban, dengan menerapkan animasi Flutter.
+3. Buat model `Soal` yang memiliki `id`, `kategori`, `pertanyaan`, `pilihan`, dan `jawabanBenar`.
+4. Buat 3 halaman berikut:
+   * Kategori Screen: Menampilkan daftar kategori kuis (misalnya Fakultas, Fasilitas, Sejarah) dengan ikon kategori yang dibungkus `Hero`.
+   * Kuis Screen: Menampilkan ikon kategori (`Hero` tujuan), satu soal, empat pilihan jawaban, skor, dan bar waktu 15 detik.
+   * Hasil Screen: Menampilkan skor akhir yang menghitung naik dari 0 dengan `TweenAnimationBuilder`, serta tombol untuk mengulang kuis.
+5. Gunakan animasi implisit `AnimatedContainer` agar pilihan jawaban berubah warna (hijau jika benar, merah jika salah) setelah dipilih.
+6. Gunakan `AnimatedSwitcher` dengan `key: ValueKey(skor)` agar angka skor berganti dengan animasi.
+7. Gunakan animasi eksplisit `AnimationController` dengan `SingleTickerProviderStateMixin` untuk bar waktu 15 detik: mulai saat soal tampil, berhenti dengan `stop()` saat pengguna menjawab, dan panggil `dispose()` di `dispose()`.
+8. Simpan durasi dan kurva di satu file `motion.dart`, dan buat durasi menjadi nol jika `MediaQuery.disableAnimationsOf(context)` bernilai `true`.
+9. Terapkan struktur folder sederhana:
+
+```
+lib/
+├── main.dart
+├── domain/
+│   └── models/
+│       └── soal.dart
+├── data/
+│   └── repositories/
+│       └── soal_repository.dart
+└── ui/
+    ├── core/
+    │   └── motion.dart
+    ├── kategori/
+    │   └── kategori_screen.dart
+    ├── kuis/
+    │   ├── kuis_view_model.dart
+    │   ├── kuis_screen.dart
+    │   └── widgets/
+    │       ├── pilihan_jawaban.dart
+    │       └── bar_waktu.dart
+    └── hasil/
+        └── hasil_screen.dart
+test/
+└── widget/
+    └── animasi_test.dart
+```
+
+10. Jalankan aplikasi di emulator atau HP dan pastikan semua animasi (warna jawaban, skor, bar waktu, dan Hero) berjalan tanpa error.
+
+Pengumpulan
+
+1. Upload project ke GitHub dan kirim URL repository.
+2. Pastikan repository memiliki folder `lib/`, folder `test/`, dan file `pubspec.yaml`.
+3. Tambahkan screenshot setiap halaman pada `README.md`.
+4. Sertakan rekaman layar (GIF atau video pendek) yang memperlihatkan animasi jawaban, bar waktu, dan Hero, serta minimal 1 widget test yang memeriksa keadaan di tengah animasi dengan `tester.pump(Duration)`.
+5. Pastikan project dapat dijalankan tanpa error.
